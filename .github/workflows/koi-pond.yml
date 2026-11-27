@@ -1,0 +1,27 @@
+name: Feed the koi
+
+on:
+  schedule:
+    - cron: "0 */12 * * *"   # twice a day
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  grow:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pinned to the v1.0.0 release commit
+      - uses: AdithyaHerath/koi-Pond@33adc36d20c42bfc78d290581b6ba3497dbc7e80
+        with:
+          output_path: koi-pond/pond.svg
+
+      - name: Commit pond
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add koi-pond/pond.svg
+          git diff --cached --quiet || (git commit -m "🎏 Feed the koi" && git push)
