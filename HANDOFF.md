@@ -1,65 +1,52 @@
-# Handoff: Hackathon prep for a Philadelphia high schooler
+# Handoff: hackathons, Side-Eye Swarm, and the next project (personal website)
 
 Read this first. It catches you up on a long conversation so you can keep helping without re-asking.
 
 ## Who the user is
-- High school student in Philadelphia, **Middle/High School division** (ages 13–18). Male. Use they/them if unsure.
-- Won an **Honorable Mention (+$1,500 scholarship)** at the Veritas AI International High School Hackathon (1,000+ projects) with **Recess Ready**: tells Philly school staff the night before if recess is safe (Open-Meteo weather, random forests, Gradio, honest testing). Missed finals because the **ML lost to a simple baseline** (the weather forecast).
-- Knows some Python, pandas, scikit-learn, Gradio; uses AI tools a lot. **Weak Python fundamentals**: currently doing Kaggle Learn Python (functions, booleans/conditionals). Often confuses the **editor vs. the terminal** (types Python into bash).
-- **Team of 4 for Cosmo Hacks:** the user (lead coder: model + evaluation), one other coder (data + app), an ideas person, a production person. The two non-coders overlap; split them as a "Story lead" (problem, interviews, script, voiceover) and an "Ops lead" (workshops, Devpost page, number-checking, video edit, submit).
+- High school senior in Philadelphia (he/him). Interested in quant, ML and building things.
+- Won an **Honorable Mention (+$1,500 scholarship)** at the Veritas AI International High School Hackathon (1,000+ projects) with **Recess Ready**: tells Philly school staff the night before whether recess is safe (Open-Meteo weather data, random forests, Gradio, honest testing). It missed the finals because **the ML lost to a simple baseline**.
+- Python is still developing: he's working through Kaggle Learn Python (functions, booleans and conditionals). He's learned HTML, Canvas and JavaScript basics by building Side-Eye Swarm.
+- Common mistakes: misspelled names and capitals (`fillStiyle`, `lavel`, `numHANDS`), missing commas and braces, and typing code into the terminal instead of the editor. **Check spelling first when debugging.**
+- Uses a Mac. Default browser is Safari or DuckDuckGo, and **Chrome works best** for webcam and AI projects.
 
-## How the user wants to be helped
+## How he wants to be helped
 - **One recommended option** at each decision, not five.
-- **Small steps.** Explain every piece of code in plain English, then **quiz** them. They must be able to explain everything to judges.
-- **Every number** in a README, demo or video must come from actually running code.
-- **Free, public data only.** No paid APIs, no personal data.
-- Tell them when to commit to git.
-- Casual tone; short messages; they type fast with typos.
+- **Small steps.** Explain code in plain English, then **quiz** him.
+- He often asks for the **whole fixed file**. That's fine, but say what changed and why.
+- Every number in a README or demo must come from running the code. Free, public data only, no personal data.
+- Casual tone, short messages. He types fast with typos.
+- **Never paste his API keys anywhere.** He has shared his Hackatime key in chat many times; remind him to reset it.
 
-## Hackathon 1: Cosmo Hacks 2026 (main target)
-Rules were read directly from https://cosmohacks.devpost.com/ and /rules:
-- **Build window: Dec 19, 2026, 10:00 AM CST → Jan 18, 2027, 4:00 PM CST** (5 PM Philly time). **All project code must be written in the window.** Practice and planning before is fine. **Do not create the project repo before Dec 19.**
-- One theme, no tracks: **"Tech for Student & Community Life."** Divisions are judged separately.
-- Teams up to 4, all in the same division.
-- Required: **public GitHub repo** and a **2–3 minute demo video** that **states the division at the start** ("Middle/High School division"); without it they're **ineligible for prizes**. The Devpost page must cover the problem, what it does, tools, and the team.
-- **AI allowed; disclose how it was used.**
-- Scoring: creativity, functionality, technical implementation, impact + theme, presentation, **20 points each**. **+3 bonus points per workshop attended live**, up to 7 workshops (Dec 19: Momen noon, Formaloo 2 PM, ProtoFlow 6 PM; Dec 20: Defold 10:30 AM, Building with AI 4 PM, Doriax 6 PM; Jan 18: Thunderstrike 10:30 AM; all CST). Attendance forms due Jan 18, 4 PM CST.
-- Everyone must join Discord and set division + country in Devpost registration.
-- Plan: **submit Jan 15**, Jan 16–18 buffer.
+## Hackathon 1: Cosmo Hacks 2026 (Devpost, Middle/High School division)
+Rules were read directly from https://cosmohacks.devpost.com/ and its rules page:
+- **Build window: Dec 19, 2026, 10:00 AM CST → Jan 18, 2027, 4:00 PM CST.** All project code must be written in the window; don't create the project repo before Dec 19.
+- One theme: **"Tech for Student & Community Life."** Teams of up to 4.
+- Required: a public GitHub repo and a **2–3 min video that states "Middle/High School division" at the start** (or no prizes). AI is allowed but must be disclosed.
+- Score: creativity, functionality, technical, impact + theme, presentation, 20 points each. **+3 bonus points per workshop attended live** (7 workshops: Dec 19–20 and Jan 18). Everyone must join Discord and set division and country on Devpost.
+- **Team of 4:** him (lead coder: model and evaluation), a second coder, and two non-coders split into a "Story lead" and an "Ops lead."
+- **Top idea: "Closure Alarm"** (acquitted 6–0 in a mock-jury "court" trial). Shows the public warning signs that came before past college closures. Data: FSA closed-school records, Heightened Cash Monitoring lists (baseline), financial responsibility scores, IPEDS. LightGBM with calibration; time split plus held-out states; banner "risk signals, not a prediction." **Before Dec 19:** count closures by year (go/switch cutoff), confirm the sources share a school ID, and define merger vs. closure. Backup idea: Debt Check v2 (use a neighboring-state or national baseline, not same-state, with held-out states).
 
-### Idea selection (done with the `court` skill: mock jury trials)
-Target users: **college students**, close to **mental health but not therapy** (user said counseling already exists).
-- **Convicted:** Stay or Go, Rent Shock, Walk Home, Leave-By, Net Price Surprise, Quiet Nights v1, Debt Check v1.
-- **Acquitted:**
-  - **Closure Alarm (6–0)** ← current top pick. A web app that shows the public warning signs that came before past college closures. Data (unverified): Federal Student Aid closed-school records (outcome), Heightened Cash Monitoring lists (baseline), financial responsibility scores, IPEDS. LightGBM with calibrated probabilities; baselines: watch list alone + a "small and shrinking" rule; time split + held-out states. Fallback: an aggregator of official warning signs. Banner: "risk signals, not a prediction." Jury conditions: count closures by year **before Dec 19** with a fixed go/switch cutoff; never show a bare score or "will close"; consider a softer name; confirm the sources share a school ID; define how mergers differ from closures.
-  - **Debt Check v2 (6–0):** debt/earnings by major at a school, with labeled estimates for suppressed programs. **Known flaw:** the same-state median baseline can't run when whole states are held out; use a neighboring-state or national baseline instead.
-  - **Quiet Nights v2 (4–2):** reported 311 noise complaints around campus calendar events.
-- Trial records were in a temporary scratchpad and may be gone.
-- **Dataset checks still pending:** this session's network could only reach cosmohacks.devpost.com, so **no datasets were verified**. The ideas person should check them in a browser.
+## Hackathon 2: Hack Club Phantom
+- https://phantom.hackclub.com/: a 3-day escape-room hackathon in Philadelphia. **50 approved Hackatime hours** earn an invite (or shop prizes). Time is tracked by Hackatime and reviewed. Pasted code counts for little.
+- He needs **Hack Club identity verification** before shipping. His personal goal is 250 hours.
+- Fragment expiry and the exact age rules weren't confirmed; he should ask in the Hack Club Slack Phantom channel.
 
-### Prep plan
-A 2-week sprint (Nov 22 – Dec 5), Python fundamentals first, then: honest evaluation (time and group splits, baselines that work on held-out groups), LightGBM, calibration, joining messy data, Streamlit deploy, git. Practice repo: **`Brandozerd/prep-practice`** (has `test.py`).
+## Project: Side-Eye Swarm — DONE (for now)
+- Repo: https://github.com/Brandozerd/side-eye-swarm (public). **Demo:** https://brandozerd.github.io/side-eye-swarm/handswarm.html (GitHub Pages was just turned on; a `.nojekyll` file is in the repo).
+- Hackatime showed about 8 hours at last check.
+- Files:
+  - `handswarm.html` is the main app: split screen, swarm with 3,000 particles, MediaPipe hand tracking, smoothing, grace period and pinch hysteresis. Modes on keys 1–5 (cloud, condensed, word, hand mirror, ASL); L cycles layouts. Gestures: pinch, fist, palm, thumbs-up to change mode, point to transfer particles between hands. Pinch explodes the hands in mirror mode.
+  - `hands.html` is the hand-tracking test lab.
+  - `asl.html` records ASL fingerspelling and classifies it with kNN; its data in localStorage is shared with `handswarm.html`.
+  - `index.html` is the original mouse-only swarm.
+- The README is written in a casual voice (he got permission to use AI for it; it includes an AI disclosure). Claude wrote large parts of the later features, and that's disclosed.
+- Ideas not done (optional later): eye tracking (WebGazer), a 3D hologram (Three.js plus head tracking), and an honest ASL accuracy test on other people's hands.
 
-## Hackathon 2: Hack Club Phantom (active now)
-- https://phantom.hackclub.com/: a **3-day escape-room hackathon in Philadelphia**. Earn an invite with **50 approved hours** of building creative projects (tracked by **Hackatime**; time before Aug 6, 2026 doesn't count). Hours can also be spent in a prize shop.
-- Each person earns their own hours (likely; team rules unconfirmed).
-- User needs **Hack Club identity verification** before shipping (in progress; may need a parent). They can build before verifying.
-- **Project: "Side-Eye Swarm 😒"** (Phantom project #6269, a draft). Hundreds of glowing bots in the browser, controlled by **eye tracking via webcam** (WebGazer.js for gaze, MediaPipe Face Mesh for blinks), inspired by Big Hero 6's microbots (original, not a copy). Draw a shape with your eyes, blink to finish, and the swarm builds it. Accessibility angle: people who can't use their hands. **Nothing to buy**; webcam only.
-  - Repo: **`Brandozerd/side-eye-swarm`**. Has `.devcontainer/devcontainer.json` (auto-installs the WakaTime extension; writes the config from a `WAKATIME_API_KEY` Codespaces secret that **is not set up correctly yet**) and `index.html`.
-  - **Done:** Step 1 (500 drifting bots) and Step 2 (bots follow the mouse with trails), plain HTML canvas + JS. Run with `python -m http.server 8000`, then the Ports tab → globe icon.
-  - **Next:** text/shape targets → separation → WebGazer gaze + calibration + smoothing → blink controls → GitHub Pages → README.
-  - Phantom form notes: AI declaration must be **honest** (they use Claude as a tutor). Demo URL later: `https://brandozerd.github.io/side-eye-swarm/`.
-- **Hackatime status: uncertain.** The key was written directly into `~/.wakatime.cfg` in the codespace. Check with `grep -c "api_key = ." ~/.wakatime.cfg` (expect 1) and `~/.wakatime/wakatime-cli* --today`. **The user has pasted their API key into chat many times; keep urging them to reset it in Hackatime Settings and never paste it.** Do not copy the key into any file or message.
-
-## Other hackathons researched
-- **Nearby, in person, for high schoolers:** Philly Codefest High School Edition (Drexel; a Feb 28, 2026 edition happened, watch for 2027), HackWCU (West Chester), MetroHacks (Boston), TeenHacks LI (NYIT), MamoHacks (Westchester, May), BevHacks (Brearley, NYC).
-- **Travel or lodging help:** Hack Canada (Jan 8–10, 2027, U of T; high school or university; partial travel reimbursement; apply by Dec 31; sleeping at the venue unconfirmed; **clashes with Cosmo Hacks**). Hack Club Expedition (Bergen, Norway boat hackathon, April 2027, 100 hours for a spot; flights **not confirmed** covered). Molten (Reykjavík, Feb 2027). Hack Club Sleepover (Chicago, late April; **may be girls/gender-diverse only**, user is a boy, so likely ineligible).
-- **Correction made:** MIT Blueprint's official archives say **no travel or lodging reimbursement**.
-- Best ongoing source: https://hackathons.hackclub.com/
-
-## Open to-dos for the user
-1. Reset the Hackatime API key; set the `WAKATIME_API_KEY` Codespaces secret properly; confirm time is tracking; link `side-eye-swarm` in Phantom.
-2. Finish Hack Club verification.
-3. Continue Side-Eye Swarm (Step 3 onward).
-4. Before Dec 19: the ideas person counts college closures in FSA records (the Closure Alarm go/switch check); team registers on Devpost, joins Discord, assigns workshops.
-5. Keep doing Kaggle Learn Python.
+## NEW PROJECT: a personal "about me" website
+He's now making a webpage about himself. Things worth knowing:
+- This repo (`Brandozerd/Brandon-Profile-`) may be where it lives. Check the existing code first; GitHub lists it as TypeScript.
+- Good content to feature: Recess Ready (Veritas Honorable Mention), Side-Eye Swarm (link the live demo), Cosmo Hacks (upcoming), and interest in quant and ML.
+- **Privacy:** ask before putting his email, location or social links on a public page. Don't add them by default.
+- Phantom reviewers dislike AI-written READMEs and copy. Let him write his own bio text; help with structure, design and code.
+- Host it on GitHub Pages (`.nojekyll` for plain HTML) so the link works without installs.
+- For git: edit in one place only (codespace OR github.com) to avoid the rejected-push and merge issues he hit.
